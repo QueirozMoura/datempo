@@ -58,11 +58,16 @@ curl "http://localhost:3333/linhas?busca=6000"
 # Posição dos ônibus de uma linha (codigoLinha vem da busca acima)
 curl http://localhost:3333/linhas/CODIGO_LINHA/posicoes
 
-# Previsão de chegada em uma parada
+# Busca paradas por nome ou endereço
+curl "http://localhost:3333/paradas?busca=afonso"
+
+# Previsão de chegada em uma parada (codigoParada vem da busca acima)
 curl http://localhost:3333/paradas/CODIGO_PARADA/previsao
 ```
 
-`codigoLinha` é o código interno da SPTrans (um para cada sentido), não o número do letreiro. Ainda não há rota de busca de paradas; o `codigoParada` precisa ser obtido pelo endpoint `/Parada/Buscar` da Olho Vivo ou pelos dados GTFS da SPTrans.
+`codigoLinha` é o código interno da SPTrans (um para cada sentido), não o número do letreiro.
+
+Segundo a documentação da SPTrans, a busca de paradas cobre apenas paradas de corredores. Se o seu ponto não aparecer, o código pode ser procurado nos dados GTFS da SPTrans.
 
 Erros seguem o formato `{ "erro": "mensagem" }`: 400 (parâmetro inválido), 404 (não encontrado), 502 (falha na Olho Vivo) e 500 (erro interno).
 

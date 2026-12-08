@@ -1,7 +1,8 @@
-import type { Linha, Onibus, PosicoesLinha, PrevisaoParada } from '../types/dominio.js';
+import type { Linha, Onibus, Parada, PosicoesLinha, PrevisaoParada } from '../types/dominio.js';
 import type {
   LinhaBruta,
   OnibusBruto,
+  ParadaBruta,
   PosicaoLinhaBruta,
   PrevisaoParadaBruta,
 } from '../types/olhovivo.js';
@@ -38,6 +39,11 @@ export class ClienteOlhoVivo {
   async buscarLinhas(termo: string): Promise<Linha[]> {
     const linhas = await this.#obter<LinhaBruta[]>('/Linha/Buscar', { termosBusca: termo });
     return linhas.map(converterLinha);
+  }
+
+  async buscarParadas(termo: string): Promise<Parada[]> {
+    const paradas = await this.#obter<ParadaBruta[]>('/Parada/Buscar', { termosBusca: termo });
+    return paradas.map(converterParada);
   }
 
   async posicoesDaLinha(codigoLinha: number): Promise<PosicoesLinha> {
@@ -149,6 +155,16 @@ function converterLinha(l: LinhaBruta): Linha {
     circular: l.lc,
     terminalPrincipal: l.tp,
     terminalSecundario: l.ts,
+  };
+}
+
+function converterParada(p: ParadaBruta): Parada {
+  return {
+    codigoParada: p.cp,
+    nome: p.np,
+    endereco: p.ed,
+    latitude: p.py,
+    longitude: p.px,
   };
 }
 

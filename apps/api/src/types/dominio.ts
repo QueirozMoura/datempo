@@ -7,6 +7,14 @@ export interface Linha {
   terminalSecundario: string;
 }
 
+export interface Parada {
+  codigoParada: number;
+  nome: string;
+  endereco: string;
+  latitude: number;
+  longitude: number;
+}
+
 export interface Onibus {
   prefixo: string;
   acessivel: boolean;

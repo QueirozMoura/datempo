@@ -158,3 +158,44 @@ test('rotas respondem erros padronizados', async (t) => {
   await esperar('/paradas/1/previsao', 404);
   await esperar('/linhas?busca=1', 502);
 });
+
+test('busca paradas pela rota e converte os campos', async (t) => {
+  const bruto = {
+    cp: 340015329,
+    np: 'AFONSO BRAZ B/C1',
+    ed: 'R ARMINDA/ R BALTHAZAR DA VEIGA',
+    py: -23.592938,
+    px: -46.672727,
+  };
+  const { cliente, chamadas } = criar([login('a=1'), { corpo: [bruto] }]);
+  const app = buildApp({ olhovivo: cliente });
+  t.after(() => app.close());
+
+  const res = await app.inject('/paradas?busca=%20Afonso%20');
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.json(), [
+    {
+      codigoParada: 340015329,
+      nome: 'AFONSO BRAZ B/C1',
+      endereco: 'R ARMINDA/ R BALTHAZAR DA VEIGA',
+      latitude: -23.592938,
+      longitude: -46.672727,
+    },
+  ]);
+  assert.equal(chamadas[1]?.url.pathname, '/v2.1/Parada/Buscar');
+  assert.equal(chamadas[1]?.url.searchParams.get('termosBusca'), 'Afonso');
+});
+
+test('busca de paradas exige o parâmetro busca', async (t) => {
+  const { cliente, chamadas } = criar([]);
+  const app = buildApp({ olhovivo: cliente });
+  t.after(() => app.close());
+
+  for (const url of ['/paradas', '/paradas?busca=%20']) {
+    const res = await app.inject(url);
+    assert.equal(res.statusCode, 400, url);
+    assert.equal(typeof res.json().erro, 'string', url);
+  }
+  assert.equal(chamadas.length, 0);
+});

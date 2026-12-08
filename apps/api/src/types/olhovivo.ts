@@ -10,6 +10,14 @@ export interface LinhaBruta {
   ts: string; // letreiro do terminal secundário para o principal
 }
 
+export interface ParadaBruta {
+  cp: number; // código da parada
+  np: string; // nome da parada
+  ed: string; // endereço
+  py: number; // latitude
+  px: number; // longitude
+}
+
 export interface OnibusBruto {
   p: string | number; // prefixo
   a: boolean; // acessível

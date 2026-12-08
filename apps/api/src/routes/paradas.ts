@@ -2,6 +2,20 @@ import type { FastifyInstance } from 'fastify';
 import type { ClienteOlhoVivo } from '../services/olhovivo.js';
 
 export async function rotasParadas(app: FastifyInstance, { olhovivo }: { olhovivo: ClienteOlhoVivo }) {
+  app.get<{ Querystring: { busca: string } }>(
+    '/paradas',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          required: ['busca'],
+          properties: { busca: { type: 'string', pattern: '\\S' } },
+        },
+      },
+    },
+    async (request) => olhovivo.buscarParadas(request.query.busca.trim()),
+  );
+
   app.get<{ Params: { codigoParada: number } }>(
     '/paradas/:codigoParada/previsao',
     {
