@@ -2,7 +2,7 @@
   "name": "datempo",
   "private": true,
   "workspaces": ["apps/*"],
-  "engines": { "node": ">=20.12" },
+  "engines": { "node": ">=20.19" },
   "scripts": {
     "dev": "npm run dev -w apps/api",
     "build": "npm run build --workspaces --if-present",
